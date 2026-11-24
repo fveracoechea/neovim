@@ -53,15 +53,25 @@ let
 in
 {
   neovim-installation =
-    pkgs.runCommand "neovim-installation" { nativeBuildInputs = [ pkgs.bash ]; }
+    pkgs.runCommand "neovim-installation"
+      {
+        nativeBuildInputs = [
+          pkgs.bash
+          pkgs.jq
+        ];
+      }
       ''
         bash ${source}/tests/install.sh
 
         export HOME=/tmp/neovim-test
+        export XDG_DATA_HOME="$HOME/.local/share"
+        export XDG_STATE_HOME="$HOME/.local/state"
+        export XDG_CACHE_HOME="$HOME/.cache"
         mkdir -p "$HOME"
         cp -R ${home.config.home-files}/. "$HOME/"
         chmod -R u+w "$HOME"
         run() { "$@"; }
+        ${home.config.home.activation.neovimPluginLockCheck.data}
         ${home.config.home.activation.neovimPluginLock.data}
         test -L "$HOME/.config/nvim/init.lua"
         test ! -L "$HOME/.config/nvim"
@@ -85,10 +95,13 @@ in
         nativeBuildInputs = [
           home.config.programs.neovim.finalPackage
           pkgs.bash
+          pkgs.git
+          pkgs.jq
         ];
       }
       ''
         set -euo pipefail
+        NVIM_BIN=${home.config.programs.neovim.finalPackage}/bin/nvim bash ${source}/tests/lock-runtime.sh
         export HOME=/tmp/neovim-test
         export XDG_CONFIG_HOME=$HOME/.config
         export XDG_DATA_HOME=$HOME/.local/share

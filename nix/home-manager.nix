@@ -8,9 +8,18 @@ let
   cfg = config.programs.neovim-config;
   installLock = pkgs.writeShellApplication {
     name = "install-neovim-lock";
-    runtimeInputs = [ pkgs.coreutils ];
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.jq
+    ];
     text = builtins.readFile ../scripts/install-lock.sh;
   };
+  lockArguments = lib.escapeShellArgs [
+    "${../nvim/nvim-pack-lock.json}"
+    "${config.xdg.configHome}/nvim/nvim-pack-lock.json"
+    "${config.xdg.dataHome}/nvim/site/pack/core/opt"
+    "${config.xdg.stateHome}/nvim/lock-backups"
+  ];
 in
 {
   options.programs.neovim-config = {
@@ -42,9 +51,15 @@ in
       };
     };
 
+    home.activation.neovimPluginLockCheck = lib.mkIf (cfg.pluginLockPath == null) (
+      lib.hm.dag.entryBefore [ "writeBoundary" ] ''
+        ${lib.getExe installLock} --check ${lockArguments}
+      ''
+    );
+
     home.activation.neovimPluginLock = lib.mkIf (cfg.pluginLockPath == null) (
       lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-        run ${lib.getExe installLock} ${../nvim/nvim-pack-lock.json} ${lib.escapeShellArg "${config.xdg.configHome}/nvim/nvim-pack-lock.json"}
+        run ${lib.getExe installLock} ${lockArguments}
       ''
     );
 

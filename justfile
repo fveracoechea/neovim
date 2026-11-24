@@ -22,4 +22,5 @@ check-shell:
     shellcheck scripts/*.sh tests/*.sh
 
 check-runtime:
+    bash tests/lock-runtime.sh
     bash scripts/check-runtime.sh

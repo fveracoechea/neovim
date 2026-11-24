@@ -6,7 +6,12 @@ test_home=$(mktemp -d "${TMPDIR:-/tmp}/neovim-install.XXXXXX")
 trap 'rm -rf "$test_home"' EXIT
 export HOME="$test_home"
 export XDG_CONFIG_HOME="$HOME/config with spaces"
+export XDG_DATA_HOME="$HOME/data"
+export XDG_STATE_HOME="$HOME/state"
+export XDG_CACHE_HOME="$HOME/cache"
 target="$XDG_CONFIG_HOME/nvim"
+
+bash "$repo/tests/install-lock.sh"
 
 bash "$repo/scripts/install.sh"
 test -d "$target"

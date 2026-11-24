@@ -20,6 +20,7 @@
         packages = with pkgs; [
           nixfmt
           just
+          jq
           stylua
           luaPackages.luacheck
           shellcheck
