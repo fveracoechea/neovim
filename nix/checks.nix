@@ -13,6 +13,7 @@ let
         home.username = "neovim-test";
         home.homeDirectory = "/tmp/neovim-test";
         home.stateVersion = "25.05";
+        home.enableNixpkgsReleaseCheck = false;
         programs.neovim-config.enable = true;
       }
     ];
@@ -25,6 +26,7 @@ let
         home.username = "neovim-development";
         home.homeDirectory = "/tmp/neovim-development";
         home.stateVersion = "25.05";
+        home.enableNixpkgsReleaseCheck = false;
         programs.neovim-config = {
           enable = true;
           pluginLockPath = "/tmp/neovim-checkout/nvim-pack-lock.json";
