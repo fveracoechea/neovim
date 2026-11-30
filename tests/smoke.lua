@@ -82,7 +82,7 @@ local function check_config()
 
   assert(vim.fn.exists ":Herdr" == 2)
   assert(require("herdr-nvim").config.clear_after_send == true)
-  for _, suffix in ipairs { "c", "l", "s", "S" } do
+  for _, suffix in ipairs { "c", "l", "s", "S", "i" } do
     local mapping = vim.fn.maparg(vim.g.mapleader .. "h" .. suffix, "n", false, true)
     assert(mapping.desc:match "herdr%-nvim", "Missing Herdr mapping: " .. suffix)
   end

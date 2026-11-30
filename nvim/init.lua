@@ -17,7 +17,7 @@ vim.pack.add {
   "https://github.com/nvim-lualine/lualine.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/stevearc/conform.nvim",
-  { src = "https://github.com/ChmaraX/herdr-nvim", version = "0450dc7b4c40c986052541c00dba5cdcd1be7ac6" },
+  { src = "https://github.com/ChmaraX/herdr-nvim", version = "88a68c77fe82476bdfcba39d36c3fa37109f35a8" },
 }
 
 require "config.keymaps"
