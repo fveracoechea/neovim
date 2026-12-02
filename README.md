@@ -178,8 +178,8 @@ External language servers still need their own runtime dependencies.
 
 ### Effect TSGo
 
-Run `bunx @effect/tsgo setup` from the root of each [Effect project](https://github.com/Effect-TS/tsgo) to install the dependency and configure the TypeScript plugin.
-With Node.js and `npx` on Neovim's `PATH`, reopen the project and check `:LspInfo` for `effect_tsgo`.
+Run `bunx --bun @effect/tsgo setup` from the root of each [Effect project](https://github.com/Effect-TS/tsgo) to install the dependency and configure the TypeScript plugin.
+With `bunx` on Neovim's `PATH`, reopen the project and check `:LspInfo` for `effect_tsgo`.
 Neovim uses the project-local installation without downloading it at startup and falls back to `tsc` when it is unavailable.
 
 ## Keybindings

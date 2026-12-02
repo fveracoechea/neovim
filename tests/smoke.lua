@@ -165,10 +165,10 @@ local function check_config()
   vim.fn.writefile({
     "#!" .. vim.fn.exepath "bash",
     "[[ . -ef " .. vim.fn.shellescape(effect_project) .. " ]] || exit 1",
-    '[[ "$*" == "--no-install effect-tsgo tsc --lsp --stdio" ]] || exit 1',
+    '[[ "$*" == "--bun --no-install effect-tsgo tsc --lsp --stdio" ]] || exit 1',
     "exec " .. vim.fn.shellescape(vim.fn.exepath "tsc") .. " --lsp --stdio",
-  }, effect_bin .. "/npx")
-  vim.fn.setfperm(effect_bin .. "/npx", "rwx------")
+  }, effect_bin .. "/bunx")
+  vim.fn.setfperm(effect_bin .. "/bunx", "rwx------")
   vim.fn.writefile({}, effect_bin .. "/effect-tsgo")
   vim.fn.setfperm(effect_bin .. "/effect-tsgo", "rwx------")
   local path = vim.env.PATH
