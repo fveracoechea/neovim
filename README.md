@@ -86,7 +86,7 @@ A Treesitter parser adds highlighting and indentation, not completion, diagnosti
 
 | Language or file type            | Language-server features                                                            | Formatting                                                               |
 | -------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| JavaScript, TypeScript, JSX, TSX | TypeScript (`tsc`), ESLint, Oxlint; GraphQL and Relay in configured projects        | Prettier or Oxfmt                                                        |
+| JavaScript, TypeScript, JSX, TSX | Effect TSGo or `tsc`; ESLint, Oxlint; GraphQL and Relay in configured projects      | Prettier or Oxfmt                                                        |
 | HTML                             | HTML server; Tailwind CSS and configured web linters                                | Prettier or Oxfmt                                                        |
 | CSS, SCSS, Less                  | CSS server; Tailwind CSS, with Stylelint where configured                           | CSS uses the shared formatter chain; SCSS/Less use Oxfmt or LSP fallback |
 | JSON, JSONC                      | JSON server with schemas for common configuration files                             | Prettier or Oxfmt                                                        |
@@ -175,6 +175,12 @@ macOS clipboard integration uses `pbcopy` and `pbpaste`.
 GitHub pickers need an authenticated `gh` session, and image display needs a compatible terminal.
 No plugin requires Neovim's Python, Ruby, Node, or Perl remote-plugin host.
 External language servers still need their own runtime dependencies.
+
+### Effect TSGo
+
+Run `bunx @effect/tsgo setup` from the root of each [Effect project](https://github.com/Effect-TS/tsgo) to install the dependency and configure the TypeScript plugin.
+With Node.js and `npx` on Neovim's `PATH`, reopen the project and check `:LspInfo` for `effect_tsgo`.
+Neovim uses the project-local installation without downloading it at startup and falls back to `tsc` when it is unavailable.
 
 ## Keybindings
 

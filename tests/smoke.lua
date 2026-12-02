@@ -48,6 +48,7 @@ local function check_config()
 
   for _, name in ipairs {
     "cssls",
+    "effect_tsgo",
     "eslint",
     "graphql",
     "html",
@@ -151,6 +152,31 @@ local function check_config()
   end
 
   open_with_server(project .. "/src/main.ts", "tsc")
+  assert(#vim.lsp.get_clients { bufnr = 0, name = "effect_tsgo" } == 0)
+
+  local effect_project = vim.fn.tempname()
+  local effect_bin = effect_project .. "/node_modules/.bin"
+  vim.fn.mkdir(effect_bin, "p")
+  vim.fn.mkdir(effect_project .. "/packages/app", "p")
+  vim.fn.writefile({ "{}" }, effect_project .. "/package.json")
+  vim.fn.writefile({ "{}" }, effect_project .. "/packages/app/tsconfig.json")
+  vim.fn.writefile({ "export const count = 1;" }, effect_project .. "/packages/app/main.ts")
+  -- Exercise the launcher without downloading an npm package in the smoke test.
+  vim.fn.writefile({
+    "#!" .. vim.fn.exepath "bash",
+    "[[ . -ef " .. vim.fn.shellescape(effect_project) .. " ]] || exit 1",
+    '[[ "$*" == "--no-install effect-tsgo tsc --lsp --stdio" ]] || exit 1',
+    "exec " .. vim.fn.shellescape(vim.fn.exepath "tsc") .. " --lsp --stdio",
+  }, effect_bin .. "/npx")
+  vim.fn.setfperm(effect_bin .. "/npx", "rwx------")
+  vim.fn.writefile({}, effect_bin .. "/effect-tsgo")
+  vim.fn.setfperm(effect_bin .. "/effect-tsgo", "rwx------")
+  local path = vim.env.PATH
+  vim.env.PATH = effect_bin .. ":" .. path
+  open_with_server(effect_project .. "/packages/app/main.ts", "effect_tsgo")
+  vim.env.PATH = path
+  assert(#vim.lsp.get_clients { bufnr = 0, name = "tsc" } == 0)
+
   if vim.fn.executable "nixd" == 1 then
     open_with_server(project .. "/flake.nix", "nixd")
   end

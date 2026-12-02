@@ -33,9 +33,24 @@ vim.diagnostic.config {
 -- where assert(get_client_by_id(id)) fires on LSP reload before on_detach cleans up stale client_state
 vim.lsp.document_color.enable(false)
 
--- Enable the servers listed here that have been configured in `lua/lsp/*`
+-- Defer to Effect TSGo when the project has it installed.
+local tsc_root_dir = vim.lsp.config.tsc.root_dir
+vim.lsp.config("tsc", {
+  root_dir = function(bufnr, on_dir)
+    local effect_root
+    vim.lsp.config.effect_tsgo.root_dir(bufnr, function(root)
+      effect_root = root
+    end)
+    if not effect_root then
+      tsc_root_dir(bufnr, on_dir)
+    end
+  end,
+})
+
+-- Enable the servers configured in `lsp/` or provided by nvim-lspconfig.
 vim.lsp.enable {
   "cssls",
+  "effect_tsgo",
   "eslint",
   "graphql",
   "html",
@@ -46,7 +61,6 @@ vim.lsp.enable {
   "relay_lsp",
   "stylelint_lsp",
   "tailwindcss",
-  -- TypeScript 7 supplies its own language server.
   "tsc",
 }
 
