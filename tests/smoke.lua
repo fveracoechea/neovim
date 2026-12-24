@@ -36,7 +36,6 @@ local function check_config()
     "oxlint",
     "tsc",
     "stylua",
-    "prettier",
     "magick",
   } do
     local path = vim.fn.exepath(command)
@@ -101,7 +100,24 @@ local function check_config()
   assert(vim.fn.maparg("<S-Tab>", "i", false, true).callback() == "<S-Tab>")
   local conform = require "conform"
   local formatters = conform.formatters_by_ft
-  assert(vim.deep_equal(formatters.javascript, { "prettier", "oxfmt", stop_after_first = true }))
+  assert(vim.deep_equal(formatters.javascript, { "bun_fmt", "oxfmt", stop_after_first = true }))
+  local bun_project = vim.fn.tempname()
+  vim.fn.mkdir(bun_project .. "/src folder", "p")
+  local bun_buffer = vim.api.nvim_create_buf(false, false)
+  vim.api.nvim_buf_set_name(bun_buffer, bun_project .. "/src folder/main.ts")
+  vim.bo[bun_buffer].filetype = "typescript"
+  assert(not conform.get_formatter_info("bun_fmt", bun_buffer).available)
+  vim.fn.writefile({ "[fmt]", "singleQuote = true" }, bun_project .. "/bunfig.toml")
+  vim.fn.writefile({ '{"scripts":{"fmt":"exit 77"}}' }, bun_project .. "/package.json")
+  if vim.fn.executable "bun" == 1 and vim.version.ge(vim.trim(vim.fn.system { "bun", "--version" }), "1.5.0") then
+    assert(conform.get_formatter_info("bun_fmt", bun_buffer).available)
+    vim.api.nvim_buf_set_lines(bun_buffer, 0, -1, false, { 'const value={name:"Bun"}' })
+    conform.format { bufnr = bun_buffer, async = false, lsp_format = "never", timeout_ms = 5000 }
+    assert(vim.deep_equal(vim.api.nvim_buf_get_lines(bun_buffer, 0, -1, false), { "const value = { name: 'Bun' };" }))
+  else
+    assert(not conform.get_formatter_info("bun_fmt", bun_buffer).available)
+  end
+  vim.api.nvim_buf_delete(bun_buffer, { force = true })
   if vim.env.NEOVIM_NIX_TEST == "1" then
     assert(vim.fn.exepath("nixfmt"):match "^/nix/store/", "Missing Nix-provided nixfmt")
   end

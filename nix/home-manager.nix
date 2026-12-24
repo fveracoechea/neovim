@@ -98,7 +98,6 @@ in
           nixfmt
           oxfmt
           oxlint
-          prettier
           ripgrep
           stylelint
           stylua

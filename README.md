@@ -163,7 +163,7 @@ For native installs, use the command column to check your `PATH`; package names 
 | Tailwind CSS               | `tailwindcss-language-server`                                  | `tailwindcss-language-server`                                                                                               |
 | GraphQL                    | `graphql-language-service-cli`                                 | `graphql-lsp`                                                                                                               |
 | Stylelint                  | `stylelint`, custom `stylelint-language-server` derivation     | `stylelint`, `stylelint-language-server`                                                                                    |
-| Web linting and formatting | `oxlint`, `oxfmt`, `prettier`                                  | `oxlint`, `oxfmt`, `prettier`                                                                                               |
+| Web linting and formatting | `oxlint`, `oxfmt`                                              | `oxlint`, `oxfmt`                                                                                                           |
 | Lua                        | `lua-language-server`, `stylua`                                | `lua-language-server`, `stylua`                                                                                             |
 | Nix                        | `nixd`, `nixfmt`                                               | `nixd`, `nixfmt`                                                                                                            |
 | Images                     | `imagemagick`                                                  | `magick`                                                                                                                    |
@@ -175,6 +175,12 @@ macOS clipboard integration uses `pbcopy` and `pbpaste`.
 GitHub pickers need an authenticated `gh` session, and image display needs a compatible terminal.
 No plugin requires Neovim's Python, Ruby, Node, or Perl remote-plugin host.
 External language servers still need their own runtime dependencies.
+
+### Bun formatting
+
+Put [Bun 1.5 or newer](https://bun.com/blog/bun-v1.5) on Neovim's `PATH`.
+Formatting on save prefers [`bun fmt`](https://bun.com/docs/format) for supported files under a `bunfig.toml`, `bun.lock`, or `bun.lockb`.
+Conform uses oxfmt when `bun fmt` is unavailable.
 
 ### Effect TSGo
 
