@@ -17,7 +17,7 @@ end
 
 lualine.setup {
   options = {
-    theme = "catppuccin-nvim",
+    theme = require("plugins.colorscheme").lualine,
     globalstatus = true,
     section_separators = { left = "", right = "" },
     disabled_filetypes = { winbar = { "NvimTree", "alpha", "snacks_explorer", "snacks_picker_list" } },

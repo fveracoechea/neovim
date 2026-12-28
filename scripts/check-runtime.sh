@@ -16,5 +16,6 @@ if ! bash "$repo/tests/start.sh" >"$sandbox/startup.log" 2>&1; then
   exit 1
 fi
 cat "$sandbox/startup.log"
+bash "$repo/tests/themes.sh"
 cmp "$repo/nvim/nvim-pack-lock.json" "$XDG_CONFIG_HOME/nvim/nvim-pack-lock.json"
 printf 'Runtime test artifacts: %s\n' "$sandbox"

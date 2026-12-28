@@ -10,6 +10,7 @@ vim.pack.add {
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/antosha417/nvim-lsp-file-operations",
   { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
+  "https://github.com/gbprod/nord.nvim",
   "https://github.com/nvim-mini/mini.nvim",
   "https://github.com/folke/snacks.nvim",
   "https://github.com/folke/todo-comments.nvim",
@@ -24,7 +25,7 @@ require "config.keymaps"
 require "config.autocmds"
 require "config.lsp"
 
-require "plugins.catppuccin"
+require "plugins.colorscheme"
 require "plugins.miscellaneous"
 require "plugins.mini"
 require "plugins.bufferline"

@@ -4,7 +4,7 @@ Shared Neovim configuration for Linux and macOS, with Home Manager and native in
 The configuration focuses on JavaScript, TypeScript, React, and web development, with Lua and Nix tooling.
 
 - Neovim's built-in `vim.pack` manages plugins, with revisions pinned in [`nvim/nvim-pack-lock.json`](nvim/nvim-pack-lock.json).
-- Catppuccin Mocha uses a transparent background, with Bufferline tabs and a Lualine statusline.
+- Catppuccin Mocha or Nord uses a transparent background, with Bufferline tabs and a Lualine statusline.
 - Snacks supplies file search, an explorer, GitHub pickers, notifications, and Git tools.
 - Mini supplies completion, snippets, sessions, commenting, pairs, and surround editing.
 - Language servers provide diagnostics and navigation; Conform formats files on save.
@@ -132,6 +132,7 @@ Settings live in [`nvim/lua/plugins/`](nvim/lua/plugins).
 | Plugin                                                                                                        | Purpose                                                                                                         |
 | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | [catppuccin/nvim](https://github.com/catppuccin/nvim)                                                         | Mocha theme with transparent backgrounds                                                                        |
+| [gbprod/nord.nvim](https://github.com/gbprod/nord.nvim)                                                       | Nord theme with transparent backgrounds                                                                         |
 | [nvim-mini/mini.nvim](https://github.com/nvim-mini/mini.nvim)                                                 | Completion, snippets, sessions, pairs, surround, comments, diffs, icons, and keybinding hints                   |
 | [folke/snacks.nvim](https://github.com/folke/snacks.nvim)                                                     | Dashboard, pickers, right-side explorer, Git/GitHub tools, images, notifications, scratch buffers, and zen mode |
 | [nvim-treesitter/nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)                         | Parser installation, highlighting, and indentation                                                              |
@@ -242,6 +243,7 @@ tests/                    Installer tests and editor smoke tests
 
 Add plugins in `nvim/init.lua` and configure them under `nvim/lua/plugins/`.
 Enable language servers in `nvim/lua/config/lsp.lua` and place overrides in `nvim/lsp/`.
+`nvim/lua/plugins/colorscheme.lua` loads Nord when `$XDG_STATE_HOME/theme` links to a folder named `nord`, and Catppuccin otherwise.
 Change formatter selection in `nvim/lua/plugins/conform.lua` and parsers in `nvim/lua/plugins/treesitter.lua`.
 
 ## Updates and state
@@ -297,7 +299,7 @@ nix flake check
 
 `just check` covers installer behavior and Lua/shell linting.
 `just check-runtime` installs into an isolated home and starts the real editor with real plugin downloads and parser compilation.
-It checks plugin revisions, tools, mappings, state paths, parsers, and language-server initialization.
+It checks plugin revisions, tools, mappings, state paths, parsers, language-server initialization, and the theme each `$XDG_STATE_HOME/theme` link selects.
 Test artifacts stay in the printed temporary directory.
 
 `nix flake check` stages the Home Manager-generated home files and runs its lockfile activation before startup.

@@ -1,5 +1,5 @@
 require("bufferline").setup {
-  highlights = require("catppuccin.special.bufferline").get_theme(),
+  highlights = require("plugins.colorscheme").bufferline,
   options = {
     mode = "buffers",
     sort_by = "recently_used",
