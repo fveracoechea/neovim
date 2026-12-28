@@ -61,9 +61,7 @@ local function active_theme()
   return themes[name] and name or "catppuccin"
 end
 
-local name = active_theme()
-local theme = themes[name]()
-theme.name = name
+local theme = themes[active_theme()]()
 
 vim.api.nvim_set_hl(0, "Pmenu", { bg = theme.solid_menu.bg, fg = theme.solid_menu.fg })
 vim.api.nvim_set_hl(0, "PmenuSbar", { bg = theme.solid_menu.bg })
