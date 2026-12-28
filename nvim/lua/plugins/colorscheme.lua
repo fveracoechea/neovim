@@ -16,7 +16,7 @@ function themes.catppuccin()
       notify = false,
       noice = false,
       indent_blankline = {
-        enabled = false, -- Disabled since we use snacks.indent
+        enabled = false,
       },
       mini = {
         enabled = true,
@@ -33,7 +33,7 @@ function themes.catppuccin()
   return {
     lualine = "catppuccin-nvim",
     bufferline = require("catppuccin.special.bufferline").get_theme(),
-    menu = { bg = palette.base, fg = palette.text, thumb = palette.surface0 },
+    solid_menu = { bg = palette.base, fg = palette.text, thumb = palette.surface0 },
   }
 end
 
@@ -50,11 +50,10 @@ function themes.nord()
   return {
     lualine = "nord",
     bufferline = require("nord.plugins.bufferline").akinsho(),
-    menu = { bg = palette.polar_night.origin, fg = palette.snow_storm.origin, thumb = palette.polar_night.bright },
+    solid_menu = { bg = palette.polar_night.origin, fg = palette.snow_storm.origin, thumb = palette.polar_night.bright },
   }
 end
 
---- The dotfiles link $XDG_STATE_HOME/theme to a folder named after the theme.
 local function active_theme()
   local state = vim.env.XDG_STATE_HOME or vim.fs.joinpath(vim.env.HOME, ".local/state")
   local folder = vim.uv.fs_realpath(vim.fs.joinpath(state, "theme"))
@@ -66,9 +65,8 @@ local name = active_theme()
 local theme = themes[name]()
 theme.name = name
 
---- Completion popup menu: a solid background, so it does not inherit the transparent one.
-vim.api.nvim_set_hl(0, "Pmenu", { bg = theme.menu.bg, fg = theme.menu.fg })
-vim.api.nvim_set_hl(0, "PmenuSbar", { bg = theme.menu.bg })
-vim.api.nvim_set_hl(0, "PmenuThumb", { bg = theme.menu.thumb })
+vim.api.nvim_set_hl(0, "Pmenu", { bg = theme.solid_menu.bg, fg = theme.solid_menu.fg })
+vim.api.nvim_set_hl(0, "PmenuSbar", { bg = theme.solid_menu.bg })
+vim.api.nvim_set_hl(0, "PmenuThumb", { bg = theme.solid_menu.thumb })
 
 return theme
