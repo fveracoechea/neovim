@@ -5,31 +5,39 @@ state="${XDG_STATE_HOME:-$HOME/.local/state}/theme"
 folders=$(mktemp -d "${TMPDIR:-/tmp}/neovim-themes.XXXXXX")
 saved=""
 if [[ -L $state ]]; then
-  saved=$(readlink "$state")
+	saved=$(readlink "$state")
 elif [[ -e $state ]]; then
-  printf '%s is not a link\n' "$state" >&2
-  exit 1
+	printf '%s is not a link\n' "$state" >&2
+	exit 1
 fi
 restore() {
-  rm -f "$state"
-  [[ -z $saved ]] || ln -s "$saved" "$state"
-  rm -rf "$folders"
+	rm -f "$state"
+	[[ -z $saved ]] || ln -s "$saved" "$state"
+	rm -rf "$folders"
 }
 trap restore EXIT
 mkdir -p "$(dirname "$state")"
 
 expect() {
-  local folder="$1" colors="$2" output
-  rm -f "$state"
-  if [[ -n $folder ]]; then
-    mkdir -p "$folders/$folder"
-    ln -s "$folders/$folder" "$state"
-  fi
-  output=$("${NVIM_BIN:-nvim}" --headless -c 'lua io.stdout:write(vim.g.colors_name .. "|" .. vim.v.errmsg)' -c 'qa!' 2>/dev/null)
-  if [[ $output != "$colors|" ]]; then
-    printf 'Theme folder "%s" loaded "%s", expected "%s"\n' "$folder" "$output" "$colors|" >&2
-    exit 1
-  fi
+	local folder="$1" colors="$2" output
+	rm -f "$state"
+	if [[ -n $folder ]]; then
+		mkdir -p "$folders/$folder"
+		ln -s "$folders/$folder" "$state"
+	fi
+	# mini.diff colors the line number, so a reversed group paints the whole number column.
+	output=$("${NVIM_BIN:-nvim}" --headless -c 'lua
+    local reversed = {}
+    for _, group in ipairs { "MiniDiffSignAdd", "MiniDiffSignChange", "MiniDiffSignDelete" } do
+      if vim.api.nvim_get_hl(0, { name = group, link = false }).reverse then
+        table.insert(reversed, group)
+      end
+    end
+    io.stdout:write(vim.g.colors_name .. "|" .. vim.v.errmsg .. "|" .. table.concat(reversed, ","))' -c 'qa!' 2>/dev/null)
+	if [[ $output != "$colors||" ]]; then
+		printf 'Theme folder "%s" loaded "%s", expected "%s"\n' "$folder" "$output" "$colors||" >&2
+		exit 1
+	fi
 }
 
 expect "" catppuccin-mocha

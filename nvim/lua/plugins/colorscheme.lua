@@ -40,9 +40,13 @@ end
 function themes.nord()
   require("nord").setup {
     transparent = true,
-    on_highlights = function(highlights)
+    on_highlights = function(highlights, colors)
       highlights.NormalFloat.bg = "NONE"
       highlights.FloatBorder.bg = "NONE"
+      -- nord.nvim leaves mini.diff to its fallback, Nord's reversed Diff groups.
+      highlights.MiniDiffSignAdd = { fg = colors.aurora.green }
+      highlights.MiniDiffSignChange = { fg = colors.aurora.yellow }
+      highlights.MiniDiffSignDelete = { fg = colors.aurora.red }
     end,
   }
   vim.cmd.colorscheme "nord"
