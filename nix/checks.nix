@@ -49,9 +49,10 @@ let
     (builtins.filter (match: match != null))
     (map builtins.head)
   ];
-  parserFixtures = builtins.filter (
-    grammar: builtins.elem grammar.language languages
-  ) pkgs.vimPlugins.nvim-treesitter.allGrammars;
+  parserFixtures = import ./parser-fixtures.nix {
+    inherit pkgs languages;
+    treesitter = pluginSources.nvim-treesitter;
+  };
 in
 {
   neovim-installation =
