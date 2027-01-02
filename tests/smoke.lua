@@ -81,11 +81,27 @@ local function check_config()
   end
 
   assert(vim.fn.exists ":Herdr" == 2)
-  assert(require("herdr-nvim").config.clear_after_send == true)
+  local herdr = require "herdr-nvim"
+  assert(herdr.config.clear_after_send == true)
   for _, suffix in ipairs { "c", "l", "s", "S", "i" } do
     local mapping = vim.fn.maparg(vim.g.mapleader .. "h" .. suffix, "n", false, true)
-    assert(mapping.desc:match "herdr%-nvim", "Missing Herdr mapping: " .. suffix)
+    assert(mapping.desc and mapping.desc:match "^Herdr:", "Missing Herdr mapping: " .. suffix)
   end
+  local notify = vim.notify
+  local herdr_warning
+  vim.keymap.set("n", "<leader>hc", "<nop>", { buffer = true })
+  vim.notify = function(message, ...)
+    if message:find("herdr-nvim: not overriding existing map", 1, true) then
+      herdr_warning = message
+    end
+    return notify(message, ...)
+  end
+  herdr.setup()
+  vim.notify = notify
+  assert(not herdr_warning, herdr_warning)
+  assert(vim.fn.maparg("<leader>hc", "n") == "<Nop>", "Herdr replaced a buffer-local mapping")
+  vim.keymap.del("n", "<leader>hc", { buffer = true })
+  assert(vim.fn.maparg("<leader>hc", "n", false, true).callback == herdr.comment_line)
   assert(#vim.fn.maparg(vim.g.mapleader .. "hc", "x") > 0)
   assert(#vim.fn.maparg(vim.g.mapleader .. "ll", "n") == 0, "Unused lint mapping remains")
   for _, key in ipairs { "<C-n>", "<C-y>" } do

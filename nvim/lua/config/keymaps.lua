@@ -148,6 +148,8 @@ map("n", "<leader>gB", function()
   Snacks.gitbrowse()
 end, { desc = "Git Browse" })
 
+map("n", "<leader>gd", "<cmd>DiffBandit git<cr>", { desc = "DiffBandit Git Changes" })
+
 map("n", "<leader>gf", function()
   Snacks.lazygit.log_file()
 end, { desc = "Lazygit Current File History" })

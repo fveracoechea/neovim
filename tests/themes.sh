@@ -38,6 +38,8 @@ expect() {
 		printf 'Theme folder "%s" loaded "%s", expected "%s"\n' "$folder" "$output" "$colors||" >&2
 		exit 1
 	fi
+	jq -e --arg colors "$colors" '.colorscheme == $colors' \
+		"${XDG_CACHE_HOME:-$HOME/.cache}/nvim/diffbandit/pager-theme-dark.json" >/dev/null
 }
 
 expect "" catppuccin-mocha

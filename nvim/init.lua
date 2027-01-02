@@ -17,6 +17,7 @@ vim.pack.add {
   "https://github.com/akinsho/bufferline.nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
+  "https://github.com/CoreyKaylor/diffbandit.nvim",
   "https://github.com/stevearc/conform.nvim",
   { src = "https://github.com/ChmaraX/herdr-nvim", version = "88a68c77fe82476bdfcba39d36c3fa37109f35a8" },
 }
@@ -26,6 +27,7 @@ require "config.autocmds"
 require "config.lsp"
 
 require "plugins.colorscheme"
+require("diffbandit").setup()
 require "plugins.miscellaneous"
 require "plugins.mini"
 require "plugins.bufferline"
